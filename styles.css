@@ -1,0 +1,386 @@
+/*general*/
+html {
+    scroll-behavior: smooth;
+    background: white;
+    color: black;
+}
+
+/* fonts */
+/* one font across the whole page: garamond at the basic size */
+body {
+    font-family: Garamond, serif;
+    font-size: 12pt;
+    margin: 0;
+}
+
+/* headings: light garamond to match the quiet, editorial feel */
+h1, h2, h3 {
+    font-weight: lighter;
+}
+
+.hello{
+    text-align: center;
+    transform: scaleX(.85);
+}
+
+.section-header{
+    font-size: 40pt;
+    text-align: left;
+}
+
+em{
+    padding-left: 2rem;
+    color: grey;
+    font-style: normal;
+}
+
+.title{
+    margin-top: 0;
+}
+
+/* sizing */
+h1 {
+    font-size: 60pt;
+    font-stretch: condensed;
+}
+
+h3 {
+    font-size: 20pt;
+}
+
+/* career / startup / founder groupings inside a section */
+.subsection-header{
+    font-size: 28pt;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* slight underline under the first three letters */
+.subsection-header span{
+    border-bottom: 1px solid black;
+    padding-bottom: 2px;
+}
+
+.centered-justified-text{
+    max-width: 850px;
+    margin: 0 auto;
+    transform: scaleX(0.85);
+    font-size: 15pt;
+    line-height: 1.6;
+}
+
+/* every section is at least one full screen tall, so a nav link lands on
+   that section alone without the top of the next one peeking in */
+section {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+/* the intro sits in the middle of its screen */
+#stephan {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#stephan .hello {
+    margin-top: 0;
+}
+
+
+/*padding */
+h1 {
+    margin-top: 5rem;
+    margin-left: 2rem;
+}
+h2, h3 {
+    margin-bottom: 0rem;
+    margin-left: 2rem;
+}
+
+p {
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    margin-left: 2rem;
+}
+
+
+/* nmbr story: numbered beats, short lines, tighter spacing than the role blurbs */
+.story {
+    max-width: 650px;
+    margin-top: 2rem;
+}
+
+.story em {
+    display: block;
+    margin-top: 2.5rem;
+}
+
+.story p {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+
+/* colours*/
+
+
+
+/* navigation styles */
+/* fixed to the left side, vertically centred, so it sits beside the gallery and stays reachable */
+nav {
+    position: fixed;
+    top: 50%;
+    left: 50px;
+    transform: translateY(-50%);
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav li{
+    line-height: 1.8;
+}
+
+nav a{
+    color: black;
+    text-decoration: none;
+}
+
+nav a:hover{
+    background-color: black ;
+    color: white;
+}
+
+/* everything below the gallery is pushed right so it never runs under the nav */
+main {
+    margin-left: 180px;
+    margin-right: 2rem;
+}
+
+
+/* lookbook page: "gallery view" / "lookbook view" switch, in plain text */
+.view-toggle {
+    margin-top: 1rem;
+    color: grey;
+}
+
+.view-toggle a {
+    color: grey;
+    text-decoration: none;
+}
+
+.view-toggle a:hover,
+.view-toggle a.active {
+    color: black;
+}
+
+.view-toggle a.active {
+    border-bottom: 1px solid black;
+}
+
+/* whichever view is switched off stays hidden */
+[hidden] {
+    display: none !important;
+}
+
+/* gallery view: a strip of narrow picture slices that scrolls sideways */
+.gallery-strip {
+    display: flex;
+    gap: 2px;
+    max-width: 1100px;
+    margin-left: 2rem;
+    height: 68vh;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    /* grey scroll bar under the strip */
+    scrollbar-color: #c4c4c4 #f0f0f0;
+}
+
+.gallery-strip::-webkit-scrollbar { height: 10px; }
+.gallery-strip::-webkit-scrollbar-track { background: #f0f0f0; }
+.gallery-strip::-webkit-scrollbar-thumb { background: #c4c4c4; }
+
+/* each picture shows as a thin slice; hovering (or tabbing to) one opens it up wider */
+.strip-item {
+    flex: 0 0 76px;
+    height: 100%;
+    overflow: hidden;
+    transition: flex-basis 0.35s ease;
+}
+
+.strip-item:hover,
+.strip-item:focus-visible {
+    flex-basis: 420px;
+}
+
+.strip-item img,
+.strip-item .placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* photo page (photo.html): the picture large and centred, a short description underneath */
+.photo-view {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-frame img {
+    max-width: 90vw;
+    max-height: 82vh;
+    display: block;
+}
+
+.photo-frame .placeholder {
+    height: 82vh;
+    max-width: 90vw;
+    aspect-ratio: 4 / 5;
+}
+
+.photo-view figcaption {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.photo-title {
+    display: block;
+}
+
+.photo-description {
+    display: block;
+    color: grey;
+}
+
+
+/* back / lookbook links at the top of the photo page */
+.photo-links {
+    position: fixed;
+    top: 1.5rem;
+    left: 50px;
+    display: flex;
+    gap: 1.5rem;
+    z-index: 1000;
+}
+
+.photo-links a,
+.lookbook-item {
+    color: black;
+    text-decoration: none;
+}
+
+.photo-links a:hover {
+    background-color: black;
+    color: white;
+}
+
+
+/* lookbook page: every gallery picture laid out in a grid */
+.lookbook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 2rem 1rem;
+    margin: 2rem 0 0 2rem;
+}
+
+.lookbook-frame {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+}
+
+.lookbook-frame img,
+.lookbook-frame .placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.2s ease;
+}
+
+.lookbook-item:hover img,
+.lookbook-item:hover .placeholder {
+    opacity: 0.8;
+}
+
+.lookbook-caption {
+    display: block;
+    margin-top: 0.5rem;
+    color: grey;
+}
+
+nav a[aria-current="page"] {
+    border-bottom: 1px solid black;
+}
+
+
+/*button*/
+.go-to-top{
+    position: fixed;
+    bottom: 10px;
+    right: 50px;
+    font-size: 40px;
+    text-decoration: none;
+    color: black;
+}
+
+.go-to-top:hover{
+    color: grey;
+}
+
+/*dividers*/
+.section{
+    width: 30%;
+}
+
+
+/* small screens: nav becomes a row across the top, gallery fills the width */
+@media (max-width: 768px) {
+    nav {
+        position: static;
+        transform: none;
+        padding: 1rem;
+    }
+
+    nav li {
+        display: inline;
+        margin-right: 0.75rem;
+    }
+
+    main {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .gallery-strip {
+        margin: 0 1rem;
+        height: 60vh;
+    }
+
+    h1 {
+        font-size: 36pt;
+    }
+
+    .photo-links {
+        position: static;
+        padding: 1rem;
+    }
+
+    .lookbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+        margin: 1rem;
+    }
+}

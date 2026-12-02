@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stephan Balakumaran</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<!-- one gallery picture on its own page, opened from the lookbook page
+     (photo.html?id=0, ?id=1, ... ; &view=gallery or &view=lookbook makes "back" return to that view) -->
+<body class="photo-page">
+    <div class="photo-links">
+        <a href="lookbook.html" id="back-link">&larr; back</a>
+        <a href="index.html">home</a>
+    </div>
+
+    <figure class="photo-view">
+        <div class="photo-frame" id="photo-frame"></div>
+        <figcaption>
+            <span class="photo-title" id="photo-title"></span>
+            <span class="photo-description" id="photo-description"></span>
+        </figcaption>
+    </figure>
+
+    <script src="gallery.js"></script>
+    <script>
+        const params = new URLSearchParams(location.search);
+        const id = Number(params.get('id'));
+        const index = GALLERY[id] ? id : 0;
+        const item = GALLERY[index];
+
+        const view = params.get('view') === 'lookbook' ? 'lookbook' : 'gallery';
+        document.getElementById('back-link').href = 'lookbook.html?view=' + view;
+
+        document.title = item.title + ' – Stephan Balakumaran';
+        document.getElementById('photo-frame').appendChild(galleryMedia(item, index));
+        document.getElementById('photo-title').textContent = item.title;
+        document.getElementById('photo-description').textContent = item.description;
+    </script>
+</body>
+</html>

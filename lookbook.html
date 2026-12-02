@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lookbook – Stephan Balakumaran</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<!-- the gallery, shown two ways: "gallery" (sideways strip of slices) or "lookbook" (grid).
+     pictures and descriptions come from gallery.js -->
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="index.html#stephan">stephan</a></li>
+            <li><a href="index.html#experience">experience</a></li>
+            <li><a href="index.html#leadership">leadership</a></li>
+            <li><a href="index.html#projects">projects</a></li>
+            <li><a href="index.html#nmbr">nmbr</a></li>
+            <li><a href="lookbook.html" aria-current="page">lookbook</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="lookbook">
+            <h2 class="section-header">Lookbook</h2>
+
+            <!-- plain-text switch between the two views -->
+            <p class="view-toggle">
+                <a href="?view=gallery" data-view="gallery">gallery view</a>
+                /
+                <a href="?view=lookbook" data-view="lookbook">lookbook view</a>
+            </p>
+
+            <div class="gallery-strip" id="gallery-strip"></div>
+            <div class="lookbook-grid" id="lookbook-grid"></div>
+        </section>
+    </main>
+
+    <script src="gallery.js"></script>
+    <script>
+        const strip = document.getElementById('gallery-strip');
+        const grid = document.getElementById('lookbook-grid');
+
+        GALLERY.forEach((item, i) => {
+            // gallery view: a thin slice that widens on hover
+            const slice = document.createElement('a');
+            slice.className = 'strip-item';
+            slice.href = 'photo.html?id=' + i + '&view=gallery';
+            slice.title = item.title;
+            slice.appendChild(galleryMedia(item, i));
+            strip.appendChild(slice);
+
+            // lookbook view: a grid tile with its title underneath
+            const tile = document.createElement('a');
+            tile.className = 'lookbook-item';
+            tile.href = 'photo.html?id=' + i + '&view=lookbook';
+
+            const frame = document.createElement('div');
+            frame.className = 'lookbook-frame';
+            frame.appendChild(galleryMedia(item, i));
+
+            const caption = document.createElement('span');
+            caption.className = 'lookbook-caption';
+            caption.textContent = item.title;
+
+            tile.append(frame, caption);
+            grid.appendChild(tile);
+        });
+
+        // swap views without reloading; the address keeps the choice so "back" from a photo returns to it
+        function showView(view) {
+            if (view !== 'lookbook') view = 'gallery';
+            strip.hidden = view !== 'gallery';
+            grid.hidden = view !== 'lookbook';
+            document.querySelectorAll('.view-toggle a').forEach(a => {
+                a.classList.toggle('active', a.dataset.view === view);
+            });
+        }
+
+        document.querySelectorAll('.view-toggle a').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                history.replaceState(null, '', '?view=' + a.dataset.view);
+                showView(a.dataset.view);
+            });
+        });
+
+        showView(new URLSearchParams(location.search).get('view'));
+    </script>
+</body>
+</html>
