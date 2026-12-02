@@ -166,6 +166,13 @@ main {
 }
 
 
+/* small grey line under a section heading */
+.section-subtitle {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    color: grey;
+}
+
 /* lookbook page: "gallery view" / "lookbook view" switch, in plain text */
 .view-toggle {
     margin-top: 1rem;
