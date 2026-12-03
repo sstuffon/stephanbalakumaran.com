@@ -334,22 +334,11 @@ nav a[aria-current="page"] {
 }
 
 
-/* footer: contact email in grey, highlighted like the nav once hovered or clicked */
+/* footer: contact email as plain grey text, centred */
 .site-footer {
-    margin: 0 2rem 3rem calc(180px + 2rem);
+    margin: 0 2rem 3rem;
+    text-align: center;
     color: grey;
-}
-
-.contact-email {
-    color: grey;
-    text-decoration: none;
-}
-
-.contact-email:hover,
-.contact-email:focus,
-.contact-email:active {
-    background-color: black;
-    color: white;
 }
 
 
