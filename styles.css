@@ -334,6 +334,25 @@ nav a[aria-current="page"] {
 }
 
 
+/* footer: contact email in grey, highlighted like the nav once hovered or clicked */
+.site-footer {
+    margin: 0 2rem 3rem calc(180px + 2rem);
+    color: grey;
+}
+
+.contact-email {
+    color: grey;
+    text-decoration: none;
+}
+
+.contact-email:hover,
+.contact-email:focus,
+.contact-email:active {
+    background-color: black;
+    color: white;
+}
+
+
 /*button*/
 .go-to-top{
     position: fixed;
@@ -370,6 +389,10 @@ nav a[aria-current="page"] {
     main {
         margin-left: 0;
         margin-right: 0;
+    }
+
+    .site-footer {
+        margin: 0 1rem 3rem;
     }
 
     .gallery-strip {
