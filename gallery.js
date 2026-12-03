@@ -12,14 +12,6 @@ const GALLERY = [
     { src: "", title: "000 006", description: "Soon." },
     { src: "", title: "000 007", description: "Soon." },
     { src: "", title: "000 008", description: "Soon." },
-    { src: "", title: "000 009", description: "Soon." },
-    { src: "", title: "000 010", description: "Soon." },
-    { src: "", title: "000 011", description: "Soon." },
-    { src: "", title: "000 012", description: "Soon." },
-    { src: "", title: "000 013", description: "Soon." },
-    { src: "", title: "000 014", description: "Soon." },
-    { src: "", title: "000 015", description: "Soon." },
-    { src: "", title: "000 016", description: "Soon." },
 ];
 
 // grey shades for entries without a picture yet

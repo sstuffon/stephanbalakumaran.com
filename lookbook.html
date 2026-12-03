@@ -48,14 +48,24 @@
         const strip = document.getElementById('gallery-strip');
         const grid = document.getElementById('lookbook-grid');
 
+        // gallery view is split into rows of four slices
+        const PER_ROW = 4;
+        let row;
+
         GALLERY.forEach((item, i) => {
+            if (i % PER_ROW === 0) {
+                row = document.createElement('div');
+                row.className = 'strip-row';
+                strip.appendChild(row);
+            }
+
             // gallery view: a thin slice that widens on hover
             const slice = document.createElement('a');
             slice.className = 'strip-item';
             slice.href = 'photo.html?id=' + i + '&view=gallery';
             slice.title = item.title;
             slice.appendChild(galleryMedia(item, i));
-            strip.appendChild(slice);
+            row.appendChild(slice);
 
             // lookbook view: a grid tile with its title underneath
             const tile = document.createElement('a');
